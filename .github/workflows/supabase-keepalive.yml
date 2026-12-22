@@ -14,7 +14,7 @@ jobs:
       - name: Query database
         run: |
           curl --fail --silent --show-error --retry 3 \
-            "$SUPABASE_URL/rest/v1/テーブル名?select=*&limit=1" \
+            "$SUPABASE_URL/rest/v1/temples?select=id&limit=1" \
             -H "apikey: $SUPABASE_KEY" \
             --output /dev/null
         env:
