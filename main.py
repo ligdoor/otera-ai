@@ -313,6 +313,19 @@ def favicon():
         return Response(status=204)  # ファイルがなくても 204 No Content で静かに無視
 
 # ============================================
+# apple-touch-icon（iOS / Safari の自動アクセス対応）
+# ============================================
+
+@app.route('/apple-touch-icon.png')
+@app.route('/apple-touch-icon-precomposed.png')
+@app.route('/apple-touch-icon-<int:width>x<int:height>.png')
+@app.route('/apple-touch-icon-<int:width>x<int:height>-precomposed.png')
+@limiter.exempt
+def apple_touch_icon(width=None, height=None):
+    """サイズ指定にかかわらず既存のアイコンを返す"""
+    return app.send_static_file('icons/icon-192.png')
+
+# ============================================
 # ヘルスチェックエンドポイント
 # ============================================
 

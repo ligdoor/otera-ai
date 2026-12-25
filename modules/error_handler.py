@@ -101,12 +101,9 @@ class ErrorHandler:
         # 404エラー
         @app.errorhandler(404)
         def handle_404(e):
-            ErrorLogger.log_error(
-                'flask',
-                'NOT_FOUND',
-                f"404 Not Found: {request.path}",
-                path=request.path,
-                method=request.method
+            # 404は warning で記録（error にすると Sentry に通知される）
+            ErrorLogger.get_logger('flask').warning(
+                f"404 Not Found: {request.method} {request.path}"
             )
             return ErrorPageRenderer.render_404()
         
